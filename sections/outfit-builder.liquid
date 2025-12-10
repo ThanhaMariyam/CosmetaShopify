@@ -1,0 +1,146 @@
+<div class="outfit-builder">
+
+  {% assign top_collection = collections[section.settings.top_collection] %}
+  {% assign bottom_collection = collections[section.settings.bottom_collection] %}
+  {% assign dupatta_collection = collections[section.settings.dupatta_collection] %}
+
+  <h2>Outfit Builder</h2>
+
+  <div class="builder-container">
+    
+    <!-- TOP SELECTOR -->
+    <div class="builder-block">
+      <h3>Select Top</h3>
+      <select id="topSelect">
+        <option value="">Choose top</option>
+        {% for product in top_collection.products %}
+          <option value="{{ product.featured_image | img_url: '400x' }}">
+            {{ product.title }}
+          </option>
+        {% endfor %}
+      </select>
+      <img id="topPreview" class="preview-img" />
+    </div>
+
+    <!-- BOTTOM SELECTOR -->
+    <div class="builder-block">
+      <h3>Select Bottom</h3>
+      <select id="bottomSelect">
+        <option value="">Choose bottom</option>
+        {% for product in bottom_collection.products %}
+          <option value="{{ product.featured_image | img_url: '400x' }}">
+            {{ product.title }}
+          </option>
+        {% endfor %}
+      </select>
+      <img id="bottomPreview" class="preview-img" />
+    </div>
+
+    <!-- DUPATTA SELECTOR -->
+    <div class="builder-block">
+      <h3>Select Dupatta</h3>
+      <select id="dupattaSelect">
+        <option value="">Choose dupatta</option>
+        {% for product in dupatta_collection.products %}
+          <option value="{{ product.featured_image | img_url: '400x' }}">
+            {{ product.title }}
+          </option>
+        {% endfor %}
+      </select>
+      <img id="dupattaPreview" class="preview-img" />
+    </div>
+
+  </div>
+
+  <h3>Final Outfit Preview</h3>
+  <div class="final-preview">
+    <img id="finalTop" class="layer" />
+    <img id="finalBottom" class="layer" />
+    <img id="finalDupatta" class="layer" />
+  </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  function updatePreview(selectId, previewId, finalId) {
+    const select = document.getElementById(selectId);
+    const previewImg = document.getElementById(previewId);
+    const finalImg = document.getElementById(finalId);
+
+    select.addEventListener("change", () => {
+      previewImg.src = select.value;
+      finalImg.src = select.value;
+    });
+  }
+
+  updatePreview("topSelect", "topPreview", "finalTop");
+  updatePreview("bottomSelect", "bottomPreview", "finalBottom");
+  updatePreview("dupattaSelect", "dupattaPreview", "finalDupatta");
+});
+</script>
+
+<style>
+.outfit-builder {
+  padding: 20px;
+}
+
+.builder-container {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.builder-block {
+  width: 30%;
+}
+
+.preview-img {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.final-preview {
+  position: relative;
+  width: 300px;
+  height: 450px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.layer {
+  position: absolute;
+  width: 100%;
+}
+</style>
+{% schema %}
+{
+  "name": "Outfit Builder",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "top_collection",
+      "label": "Select Top Collection"
+    },
+    {
+      "type": "collection",
+      "id": "bottom_collection",
+      "label": "Select Bottom Collection"
+    },
+    {
+      "type": "collection",
+      "id": "dupatta_collection",
+      "label": "Select Dupatta Collection"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Outfit Builder"
+    }
+  ]
+}
+{% endschema %}
